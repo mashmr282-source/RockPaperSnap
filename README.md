@@ -1,56 +1,81 @@
-# Welcome to your Expo app 👋
+RockPaperSnap
+A Rock Paper Scissors mobile game built with React Native and Expo Router for the University of Kelaniya Mobile Application Development – Practical Tutorial 05.
+Practical Overview
+This practical focuses on interactive game development with Expo Router. The application demonstrates:
+- Managing component state with React's useState hook.
+- Implementing file-based tab navigation with Expo Router.
+- Styling screens and components using React Native Flexbox and StyleSheet.
+- Configuring the application's native splash screen.
+- Running the application with Expo Go and preparing an Android APK with Expo Application Services (EAS).
+Application Features
+1. Play Game
+The Play Game screen provides the Rock Paper Scissors game arena.
+- The player chooses Rock, Paper, or Scissors.
+- The computer randomly selects one of the three choices.
+- The app compares both choices and displays the result: win, draw, or loss.
+- A scoreboard tracks the player's wins, draws, and losses.
+- The game can be reset to start a new score.
+2. Rules
+The Rules screen explains the classic game rules:
+- Rock crushes Scissors.
+- Scissors cut Paper.
+- Paper covers Rock.
+The game description explains that the computer randomly selects its weapon and the winner is decided using these rules.
+3. Tab Navigation
+Expo Router provides two bottom tabs:
+- Play Game – opens the main game screen.
+- Rules – opens the rules screen.
+Technologies and Dependencies
+- React Native
+- Expo
+- Expo Router
+- TypeScript
+- @expo/vector-icons
+- React useState
+Project Structure
+This project uses the src/app directory for Expo Router routes.
+RockPaperSnap/
+├── assets/
+│   └── images/
+│       └── appIcon.png
+├── src/
+│   └── app/
+│       ├── (tabs)/
+│       │   ├── _layout.tsx
+│       │   ├── index.tsx
+│       │   └── rules.tsx
+│       ├── _layout.tsx
+│       └── index.tsx
+├── Output_Screens/
+├── app.json
+├── package.json
+└── README.md
+src/app/index.tsx redirects to the tab group. The (tabs)/index.tsx file contains the Play Game screen, (tabs)/rules.tsx contains the Rules screen, and (tabs)/_layout.tsx configures the bottom tabs. The root _layout.tsx configures the stack layout.
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+The splash-screen image should be saved at assets/images/appIcon.png, as specified in the practical guide. If a different file location is used in app.json, update this structure description to match the actual project.
+Installation and Running
+1. Install Node.js and set up the Expo project.
+2. Open the project folder in VS Code.
+3. Install the required icon library:
+   npx expo install @expo/vector-icons
+4. Start the development server and clear the cache:
+   npx expo start -c
+5. Install Expo Go on a mobile device, connect the phone and computer to the same Wi-Fi network, and scan the QR code shown by Expo.
+Android APK Build
+To prepare a standalone Android APK using EAS:
+npm install -g eas-cli
+eas login
+eas build:configure
+eas build -p android --profile preview
+Follow the prompts in the terminal. When the cloud build is complete, use the provided link or QR code to download and install the APK on an Android device.
+Output Screenshots
+Save screenshots of the completed application in the Output_Screens/ folder. The practical guide shows three output screens.
 
-## Get started
-
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Add the screenshots to this folder and commit the folder to the GitHub repository before submission.
+GitHub Submission
+1. Create a GitHub repository named RockPaperSnap.
+2. Add the project source files, README.md, and the Output_Screens/ folder.
+3. Commit and push the project to GitHub.
+4. Submit the repository link through eKel according to the practical instructions.
+Learning Outcomes
+After completing this practical, the project demonstrates the use of useState for interactive game state, Expo Router for file-based tab navigation, Flexbox for mobile UI styling, and Expo splash-screen configuration.
